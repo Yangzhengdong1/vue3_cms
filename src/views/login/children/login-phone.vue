@@ -23,6 +23,7 @@
 <script setup lang="ts">
   import { onBeforeUnmount, reactive, ref, defineExpose } from "vue";
   import { ElForm, ElMessage } from "element-plus";
+  import message from "@/utils/message";
 
   import { phoneRules as rules } from "../config";
 
@@ -62,6 +63,7 @@
       if (!valid) {
         return;
       }
+      message.warning("手机验证码登录功能正在努力开发中(ง•_•)ง~");
       console.log("phone login");
     });
   };

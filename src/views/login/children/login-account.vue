@@ -35,8 +35,8 @@
   const store = useStore();
 
   const account = reactive({
-    username: localCache.getCache("username", "local") ?? "",
-    password: decryptedPwd ?? ""
+    username: localCache.getCache("username", "local") ?? "admin",
+    password: decryptedPwd ?? "admin123"
   });
 
   const fromRef = ref<InstanceType<typeof ElForm>>();

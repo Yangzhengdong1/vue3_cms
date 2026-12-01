@@ -23,7 +23,7 @@
     </el-tabs>
     <div class="login-opera">
       <el-checkbox v-model="isKeepPassword" label="记住密码" size="large" />
-      <el-link type="primary">忘记密码?</el-link>
+      <el-link type="primary" @click="handleResetPwd">忘记密码?</el-link>
     </div>
     <el-button type="primary" class="login-btn" @click="handleLogin"
       >登录</el-button
@@ -35,6 +35,7 @@
   import { ref } from "vue";
   import loginAccount from "./login-account.vue";
   import loginPhone from "./login-phone.vue";
+  import message from "@/utils/message";
 
   const isKeepPassword = ref(true);
   const accountRef = ref<InstanceType<typeof loginAccount>>();
@@ -47,6 +48,10 @@
     } else {
       phoneRef.value?.phoneLoginAction();
     }
+  };
+
+  const handleResetPwd = () => {
+    message.warning("忘记密码功能正在努力开发中(ง•_•)ง~");
   };
 </script>
 
