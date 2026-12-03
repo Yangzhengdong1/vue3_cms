@@ -36,7 +36,7 @@
 
   const account = reactive({
     username: localCache.getCache("username", "local") ?? "admin",
-    password: decryptedPwd ?? "admin123"
+    password: decryptedPwd || "admin123"
   });
 
   const fromRef = ref<InstanceType<typeof ElForm>>();
